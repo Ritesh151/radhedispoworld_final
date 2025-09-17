@@ -1,24 +1,94 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState, useEffect } from "react";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+
+import Navbar from "./components/Navbar/Navbar.jsx";
+import Home from "./Pages/Home/Home.jsx";
+import Products from "./Pages/Product/Products.jsx";
+
+import About from "./Pages/About/About.jsx";
+import Contact from "./Pages/Contact/Contact.jsx";
+import Footer from "./components/Footer/Footer.jsx";
+// import Admin from "./Pages/Product/Admin.jsx";
+// import AdminLogin from "./Pages/Product/AdminLogin.jsx";
+import Gallery from "./Pages/Gallery.jsx";
+
+const categories = [
+ "All Categories",
+  "35/40 ML",
+  "50 IC WATI",
+  "50 ML",
+  "65 ML",
+  "65 SP",
+  "75 ML",
+  "75 SP",
+  "100 ML",
+  "100 SP",
+  "100 IC WATI",
+  "130 ML",
+  "130 SP",
+  "150 ML",
+  "150 SP", 
+  "200 ML",
+  "200 SP",
+  "200 LONG",
+  "200 LONG SP",
+  "250 SP CUT",
+  "300 SP",
+  "Machines",
+];
+
+const generateProducts = () => {
+  let id = 1;
+  let products = [];
+  categories.forEach(category => {
+    if (category !== "All Categories") {
+      const count = 3 + Math.floor(Math.random() * 3);
+      for (let i = 1; i <= count; i++) {
+        products.push({
+          id: id++,
+          name: `${category} Product ${i}`,
+          category: category,
+          image: null,
+        });
+      }
+    }
+  });
+  return products;
+};
 
 function App() {
+  const [products, setProducts] = useState([]);
+
+  useEffect(() => {
+    const storedProducts = JSON.parse(localStorage.getItem("products"));
+    if (storedProducts && storedProducts.length > 0) {
+      setProducts(storedProducts);
+    } else {
+      const generatedProducts = generateProducts();
+      setProducts(generatedProducts);
+      localStorage.setItem("products", JSON.stringify(generatedProducts));
+    }
+  }, []);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <Navbar />
+      <div className="content">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/products" element={<Products />} />
+          {/* Pass products as prop to SingleProduct for detail page */}
+          <Route path="/about" element={<About />} />
+          <Route path="/contact" element={<Contact />} />
+          {/* <Route path="/admin" element={<Admin />} />
+          <Route path="/admin-login" element={<AdminLogin />} /> */}
+          <Route path="/gallery" element={<Gallery />} />
+          {/* Fallback route */}
+          <Route path="/products" element={<Products />} />
+        </Routes>
+        <Footer />
+      </div>
+    </Router>
   );
 }
 

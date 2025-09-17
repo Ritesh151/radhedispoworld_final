@@ -1,0 +1,145 @@
+/* Footer.css */
+
+.footer {
+  background: #264653;
+  color: #ddd;
+  padding: 60px 20px 20px;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Footer Container */
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 40px;
+  margin-bottom: 40px;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Footer Sections */
+.footer-section h4 {
+  color: #fff;
+  font-size: 1.1rem;
+  margin-bottom: 14px;
+  font-weight: 600;
+  border-bottom: 2px solid #2a9d8f;
+  display: inline-block;
+  padding-bottom: 4px;
+}
+
+.footer-section p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #ccc;
+}
+
+/* Footer Logo */
+.footer-logo h3 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #2a9d8f;
+  margin-bottom: 8px;
+}
+
+.footer-emoji {
+  font-size: 1.2rem;
+}
+
+/* Links */
+.footer-section ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-section ul li {
+  margin-bottom: 10px;
+}
+
+.footer-section ul li a {
+  color: #ccc;
+  font-size: 0.93rem;
+  text-decoration: none;
+  transition: color 0.3s ease, padding-left 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+}
+
+.footer-section ul li a:hover {
+  color: #2a9d8f;
+  padding-left: 4px;
+}
+
+/* Footer Icons */
+.footer-icon {
+  margin-right: 8px;
+  font-size: 1rem;
+}
+
+.whatsapp-link {
+  font-weight: 600;
+  color: #25d366 !important;
+}
+
+.whatsapp-link:hover {
+  color: #1da851 !important;
+}
+
+/* Map Section */
+.map-container {
+  height: 150px;
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  margin-top: 10px;
+}
+
+/* Footer Bottom */
+.footer-bottom {
+  text-align: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  padding-top: 16px;
+  font-size: 0.85rem;
+  color: #aaa;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .footer-container {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 25px;
+  }
+}
+
+/* Desktop-specific styles */
+@media (min-width: 1024px) {
+  .footer-container {
+    grid-template-columns: 1.5fr 1fr 1fr 1fr 1.5fr;
+    gap: 30px;
+  }
+  
+  .map-container {
+    height: 200px;
+    min-width: 250px;
+  }
+  
+  .company-info {
+    min-width: 250px;
+  }
+}
+
+/* Large desktop screens */
+@media (min-width: 1280px) {
+  .footer-container {
+    grid-template-columns: 1.8fr 1fr 1fr 1fr 1.8fr;
+  }
+  
+  .map-container {
+    height: 220px;
+  }
+}

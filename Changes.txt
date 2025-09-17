@@ -1,0 +1,34 @@
+------------ Pages: ------------ 
+
+Home = 
+--> Add the Voice Commands to opens the page -- ok 
+--> Add the Images for Hero Section -- ok 
+--> Clocks to Opens the Product with seconds -- ok 
+--> add the logo under the 2nd hero section -- ok
+
+Add New Page = (Machines)
+--> add the images as per the given data -- ok 
+
+
+
+
+Product = 
+after the products add the machine's images
+--> 3D Product Viewer – Rotate and zoom paper cups in 360°. 
+--> Voice Search for Cups – User says “Show me eco-friendly 200ml cups” → site filters instantly.
+--> Add the new section of product ref.`
+--> add 200ML plains and 100ML Plains
+--> Add categories and other products
+--> for Machines add the catalog's whole detail (Paper Cups Machine)
+remove 130ML and 130 SP
+
+
+Add the new page: (Blogs) =
+company's blogs and articles
+
+
+
+Email_js :
+Service ID = service_k86cw4u
+Template ID = template_b1j35tw
+Public Key = jFwzQEz3RRthFFs71

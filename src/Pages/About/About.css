@@ -1,0 +1,134 @@
+/* About.css */
+
+.about-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 50px 20px;
+  font-family: "Poppins", sans-serif;
+  color: #333;
+}
+
+.about-content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 40px;
+  margin-bottom: 50px;
+}
+
+/* Image Section */
+.image-container {
+  flex: 1;
+  min-width: 300px;
+  max-width: 450px;
+}
+
+.about-image {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+}
+
+.about-image:hover {
+  transform: scale(1.03);
+}
+
+/* Description Section */
+.description-container {
+  flex: 2;
+}
+
+.company-name {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #264653;
+  margin-bottom: 8px;
+}
+
+.owner-name {
+  font-size: 1.1rem;
+  color: #2a9d8f;
+  margin-bottom: 15px;
+  font-weight: 500;
+}
+
+.description p {
+  margin-bottom: 10px;
+  line-height: 1.6;
+  color: #555;
+  font-size: 1rem;
+}
+
+/* Contact Info */
+.contact-info {
+  margin-top: 25px;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #f9f9f9;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+  transition: background 0.3s ease;
+}
+
+.contact-item:hover {
+  background: #e9f5f3;
+}
+
+.contact-item .icon {
+  font-size: 1.2rem;
+}
+
+.contact-item .text {
+  font-size: 0.95rem;
+  color: #444;
+}
+
+/* Map */
+.map-container {
+  margin-top: 50px;
+  text-align: center;
+}
+
+.map-container h2 {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: #264653;
+  margin-bottom: 20px;
+}
+
+.map-embed {
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+}
+
+.map-note {
+  font-size: 0.85rem;
+  color: #777;
+  margin-top: 10px;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .about-content {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .description-container {
+    max-width: 700px;
+  }
+
+  .contact-item {
+    justify-content: center;
+  }
+}

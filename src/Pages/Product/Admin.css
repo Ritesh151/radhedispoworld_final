@@ -1,0 +1,287 @@
+/* Admin.css */
+
+.admin-dashboard-container {
+  font-family: "Poppins", sans-serif;
+  background: #f7f9fc;
+  min-height: 100vh;
+  padding: 30px 20px;
+}
+
+.admin-dashboard {
+  max-width: 1200px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 12px;
+  padding: 4.3em 30px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Header */
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #f0f0f0;
+  padding-bottom: 14px;
+  margin-bottom: 24px;
+}
+
+.admin-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #264653;
+}
+
+.admin-logout-button {
+  padding: 10px 20px;
+  background: #e63946;
+  border: none;
+  border-radius: 6px;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s ease;
+}
+.admin-logout-button:hover {
+  background: #c62839;
+}
+
+/* Content Layout */
+.admin-content {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+/* Form Section */
+.admin-form-section {
+  flex: 1;
+  min-width: 320px;
+  background: #fdfdfd;
+  border-radius: 10px;
+  padding: 20px;
+  border: 1px solid #eee;
+}
+
+.admin-form-title {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #264653;
+  margin-bottom: 16px;
+}
+
+.admin-form-grid {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.admin-form-group {
+  margin-bottom: 18px;
+  flex: 1;
+}
+
+.admin-form-label {
+  display: block;
+  font-size: 0.9rem;
+  color: #555;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+.admin-form-input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 0.95rem;
+  transition: border 0.3s ease, box-shadow 0.3s ease;
+}
+
+.admin-form-input:focus {
+  outline: none;
+  border: 1px solid #2a9d8f;
+  box-shadow: 0 0 0 3px rgba(42, 157, 143, 0.2);
+}
+
+/* Form Actions */
+.admin-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.admin-add-button,
+.admin-update-button,
+.admin-cancel-button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: background 0.3s ease;
+}
+
+.admin-add-button {
+  background: #2a9d8f;
+  color: #fff;
+}
+.admin-add-button:hover {
+  background: #21867a;
+}
+
+.admin-update-button {
+  background: #f4a261;
+  color: #fff;
+}
+.admin-update-button:hover {
+  background: #d98e4d;
+}
+
+.admin-cancel-button {
+  background: #ddd;
+  color: #333;
+}
+.admin-cancel-button:hover {
+  background: #bbb;
+}
+
+/* Products Section */
+.admin-products-section {
+  flex: 2;
+  min-width: 400px;
+  background: #fcfcfc;
+  border-radius: 10px;
+  padding: 20px;
+  border: 1px solid #eee;
+}
+
+.admin-products-title {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #264653;
+  margin-bottom: 18px;
+}
+
+.admin-empty-state {
+  text-align: center;
+  padding: 30px;
+  border-radius: 10px;
+  background: #f9f9f9;
+  color: #666;
+  font-size: 0.95rem;
+}
+
+/* Products Grid */
+.admin-products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 20px;
+}
+
+/* Product Card */
+.admin-product-card {
+  background: #fff;
+  border-radius: 10px;
+  border: 1px solid #eee;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.admin-product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+}
+
+.admin-product-image-container {
+  height: 160px;
+  background: #f5f5f5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.admin-product-image {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.admin-product-details {
+  padding: 14px;
+  text-align: center;
+}
+
+.admin-product-name {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #264653;
+  margin-bottom: 6px;
+}
+
+.admin-product-category {
+  font-size: 0.9rem;
+  color: #555;
+  margin-bottom: 10px;
+}
+
+/* Action Buttons */
+.admin-product-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.admin-edit-button,
+.admin-delete-button {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.admin-edit-button {
+  background: #2a9d8f;
+  color: #fff;
+}
+.admin-edit-button:hover {
+  background: #21867a;
+}
+
+.admin-delete-button {
+  background: #e63946;
+  color: #fff;
+}
+.admin-delete-button:hover {
+  background: #c62839;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 992px) {
+  .admin-content {
+    flex-direction: column;
+  }
+
+  .admin-form-section,
+  .admin-products-section {
+    width: 100%;
+  }
+}
+
+@media (max-width: 576px) {
+  .admin-title {
+    font-size: 1.4rem;
+  }
+
+  .admin-logout-button {
+    padding: 8px 14px;
+    font-size: 0.85rem;
+  }
+}

@@ -1,0 +1,168 @@
+/* SingleProduct.css */
+
+.single-product {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 40px 20px;
+    font-family: "Poppins", sans-serif;
+    color: #333;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    text-align: center;
+  }
+  
+  .single-product h2 {
+    font-size: 2rem;
+    color: #264653;
+    margin-bottom: 10px;
+  }
+  
+  .single-product p {
+    font-size: 1rem;
+    color: #555;
+    margin-bottom: 16px;
+  }
+  
+  /* Back Button */
+  .back-button {
+    display: inline-block;
+    margin-bottom: 20px;
+    background: none;
+    border: none;
+    color: #2a9d8f;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: color 0.3s ease;
+  }
+  
+  .back-button:hover {
+    color: #21867a;
+    text-decoration: underline;
+  }
+  
+  /* Image Container */
+  .image-container {
+    margin: 20px auto;
+    max-width: 360px;
+  }
+  
+  .image-container img {
+    width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+  }
+  
+  .placeholder-img {
+    width: 100%;
+    padding: 40px;
+    border: 2px dashed #ccc;
+    border-radius: 12px;
+    font-size: 3rem;
+    color: #aaa;
+  }
+  
+  /* Quantity Selector */
+  .quantity-selector {
+    margin: 25px 0;
+    text-align: center;
+  }
+  
+  .quantity-selector label {
+    display: block;
+    font-weight: 600;
+    font-size: 1rem;
+    margin-bottom: 10px;
+    color: #264653;
+  }
+  
+  .quantity-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .quantity-btn {
+    padding: 8px 14px;
+    font-size: 1.2rem;
+    background: #2a9d8f;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+  
+  .quantity-btn:hover {
+    background: #21867a;
+  }
+  
+  .quantity-input {
+    width: 70px;
+    padding: 8px;
+    text-align: center;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1rem;
+    outline: none;
+  }
+  
+  .quantity-input:focus {
+    border-color: #2a9d8f;
+    box-shadow: 0 0 6px rgba(42,157,143,0.3);
+  }
+  
+  /* Quote Button */
+  .quote-btn {
+    margin-top: 20px;
+    padding: 14px 26px;
+    background: #e76f51;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+  }
+  
+  .quote-btn:hover {
+    background: #cc5a3f;
+    transform: translateY(-2px);
+  }
+  
+  .quote-btn:active {
+    transform: translateY(1px);
+  }
+  
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    .single-product {
+      margin: 20px;
+      padding: 20px;
+    }
+  
+    .single-product h2 {
+      font-size: 1.6rem;
+    }
+  
+    .quantity-controls {
+      gap: 6px;
+    }
+  
+    .quantity-btn {
+      padding: 6px 12px;
+      font-size: 1rem;
+    }
+  
+    .quantity-input {
+      width: 60px;
+    }
+  
+    .quote-btn {
+      width: 100%;
+      padding: 12px;
+    }
+  }
+  
