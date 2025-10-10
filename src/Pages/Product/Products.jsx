@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
+import { Helmet } from "react-helmet";
 import "./Products.css";
 
 // Import all product images
@@ -591,6 +592,7 @@ function Products() {
       image: img52,
     },
   ];
+
   
   const [products, setProducts] = useState(manualProducts);
   const [activeCategory, setActiveCategory] = useState("All Categories");
@@ -668,10 +670,60 @@ function Products() {
     scrollToTop();
   };
 
-  return (
+  // SEO: Dynamic title and meta description based on category
+  const seoTitle = activeCategory === "All Categories"
+    ? "Paper Cups & Machines - All Products | Bharati Paper Cups"
+    : `${activeCategory} - Paper Cups & Machines | Bharati Paper Cups`;
 
+  const seoDescription = activeCategory === "All Categories"
+    ? "Browse our full range of paper cups, paper cup making machines, and packaging products. Find the best quality disposable paper cups in various sizes and machines for your business at Bharati Paper Cups."
+    : `Explore our selection of ${activeCategory} products. High-quality paper cups and machines for every need. Get details, prices, and request a quote from Bharati Paper Cups.`;
+
+  const seoKeywords = [
+    "paper cups",
+    "disposable cups",
+    "paper cup manufacturer",
+    "paper cup supplier",
+    "paper cup making machine",
+    "Bharati Paper Cups",
+    "eco-friendly cups",
+    "custom paper cups",
+    "buy paper cups online",
+    "paper cup price",
+    "paper cup packaging",
+    "paper cup box",
+    "paper cup family set",
+    "paper cup machines",
+    "paper cup India",
+    "paper cup Gujarat",
+    "paper cup Rajkot",
+    "paper cup factory",
+    "paper cup wholesale",
+    "paper cup bulk",
+    "paper cup export",
+    "paper cup manufacturer India",
+    "paper cup supplier India",
+    "paper cup making machine India",
+    "paper cup machine price",
+    "paper cup machine supplier",
+    "paper cup machine manufacturer"
+  ].concat(activeCategory !== "All Categories" ? [activeCategory] : []).join(", ");
+
+  return (
     <div className="products-page">
-        {isLoading && (
+      <Helmet>
+        <title>{seoTitle}</title>
+        <meta name="description" content={seoDescription} />
+        <meta name="keywords" content={seoKeywords} />
+        <meta property="og:title" content={seoTitle} />
+        <meta property="og:description" content={seoDescription} />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={typeof window !== "undefined" ? window.location.href : "https://bharatipapercups.com/products"} />
+        <meta property="og:site_name" content="Bharati Paper Cups" />
+        <link rel="canonical" href={typeof window !== "undefined" ? window.location.href : "https://bharatipapercups.com/products"} />
+      </Helmet>
+
+      {isLoading && (
         <div className="loading-overlay">
           <div className="loading-spinner">
             <div className="spinner"></div>
@@ -679,7 +731,6 @@ function Products() {
           </div>
         </div>
       )}
-
 
       <aside className="sidebar">
         <h3>All Categories</h3>
@@ -689,13 +740,12 @@ function Products() {
               key={cat}
               className={activeCategory === cat ? "active" : ""}
               onClick={() => handleCategoryChange(cat)}
+              aria-current={activeCategory === cat ? "page" : undefined}
             >
               {cat}
             </li>
           ))}
         </ul>
-        
-
         <div className="sidebar-pagination">
           {Array.from({
             length: Math.ceil(categories.length / categoriesPerPage),
@@ -704,6 +754,7 @@ function Products() {
               key={idx + 1}
               className={categoryPage === idx + 1 ? "active" : ""}
               onClick={() => setCategoryPage(idx + 1)}
+              aria-label={`Show categories page ${idx + 1}`}
             >
               {idx + 1}
             </button>
@@ -712,7 +763,11 @@ function Products() {
       </aside>
 
       <main className="products-section" ref={productsSectionRef}>
-        <h2>{activeCategory}</h2>
+        <h1 style={{ fontSize: "2rem", marginBottom: "1rem" }}>
+          {activeCategory === "All Categories"
+            ? "All Paper Cups & Machines"
+            : `${activeCategory} Products`}
+        </h1>
 
         {filteredProducts.length === 0 ? (
           <div className="no-products">
@@ -726,42 +781,78 @@ function Products() {
           </div>
         ) : (
           <>
-            <div className="product-grid">
+            <section className="product-grid" aria-label={`${activeCategory} product list`}>
               {visibleProducts.map((product) => (
-                <div key={product.id} className="product-card">
+                <article
+                  key={product.id}
+                  className="product-card"
+                  itemScope
+                  itemType="https://schema.org/Product"
+                >
                   <div className="product-image-container">
-                    {product.image ? (
-                      <img src={product.image} alt={product.name} />
-                    ) : (
-                      <div className="placeholder-img">📦</div>
-                    )}
+                    <Link
+                      to={`/products/${product.id}`}
+                      state={{ product }}
+                      aria-label={`View details for ${product.name}`}
+                   >
+                      {product.image ? (
+                        <img
+                          src={product.image}
+                          alt={product.name + " - " + (product.category || "")}
+                          loading="lazy"
+                          itemProp="image"
+                          width="220"
+                          height="220"
+                        />
+                      ) : (
+                        <div className="placeholder-img" aria-label="No image available">📦</div>
+                      )}
+                    </Link>
                   </div>
                   <div className="product-info">
-                    <h4>{product.name}</h4>
-                    <p>{product.category}</p>
+                    <h2 itemProp="name" style={{ fontSize: "1.1rem" }}>
+                      <Link
+                        to={`/products/${product.id}`}
+                        state={{ product }}
+                        className="product-title-link"
+                      >
+                        {product.name}
+                      </Link>
+                    </h2>
+                    <p itemProp="category">{product.category}</p>
                     {product.rateOfPackets && product.rateOfPackets !== "N/A" && (
-                      <p className="product-price">
-                        {product.rateOfPackets}
+                      <p className="product-price" itemProp="offers" itemScope itemType="https://schema.org/Offer">
+                        <span itemProp="price">{product.rateOfPackets}</span>
                       </p>
                     )}
                     {product.pscPerBox && product.pscPerBox !== "N/A" && (
                       <p className="product-price">
-                        {product.pscPerBox} pcs/box
+                        <span>{product.pscPerBox} pcs/box</span>
                       </p>
                     )}
+                    <Link
+                      to={`/products/${product.id}`}
+                      state={{ product }}
+                      className="details-link"
+                      style={{ width: "100%", display: "block", textAlign: "center", padding: "1rem", fontSize: "1.1rem", backgroundColor: "#4CAF50", color: "white", borderRadius: "5px", boxShadow: "0 8px 16px 0 rgba(0,0,0,0.2), 0 6px 20px 0 rgba(0,0,0,0.19)" }}
+                      aria-label={`Open details for ${product.name}`}
+                    >
+                      View Details
+                    </Link>
                     <button
                       className="quote-btn"
                       onClick={() => handleGetQuote(product)}
+                      aria-label={`Get quote for ${product.name}`}
                     >
                       Get Quote
                     </button>
                   </div>
-                </div>
+                </article>
               ))}
-            </div>
+            </section>
 
             {totalProductPages > 1 && (
-              <div className="product-pagination custom-pagination">
+              <nav className="product-pagination custom-pagination" aria-label="Product pages">
                 <button
                   className="pagination-btn small-btn"
                   onClick={() => handlePageClick(productPage - 1)}
@@ -790,6 +881,7 @@ function Products() {
                       className={`pagination-btn small-btn${productPage === p ? " active" : ""}`}
                       onClick={() => handlePageClick(p)}
                       aria-current={productPage === p ? "page" : undefined}
+                      aria-label={`Go to page ${p}`}
                     >
                       {p}
                     </button>
@@ -850,18 +942,13 @@ function Products() {
                     }
                   }
                 `}</style>
-              </div>
-              
+              </nav>
             )}
-<Machine/>
-
+            <Machine />
           </>
         )}
-         
-        
       </main>
     </div>
-
   );
 }
 

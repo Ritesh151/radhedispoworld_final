@@ -24,6 +24,7 @@ import P8 from "./GLEIMG/Product_8.jpg";
 import P9 from "./GLEIMG/Product_9.jpg";
 import P10 from "./GLEIMG/Product_10.jpg";
 import P11 from "./GLEIMG/Product_11.jpg";
+import P12 from "./GLEIMG/Outside.png" ;
 
 const Gallery = () => {
   const [staff] = useState([
@@ -39,6 +40,7 @@ const Gallery = () => {
     { id: 3, src: A3, caption: 'Paper Cups Box' },
     { id: 4, src: A4, caption: 'Paper Cups Machine' },
     { id: 5, src: A5, caption: 'Paper Cups Machine' },
+    { id: 6, src: P12, caption: "Factory Outside View"}
   ]);
 
   const [products] = useState([

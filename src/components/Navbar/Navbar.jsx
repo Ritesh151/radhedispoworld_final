@@ -42,9 +42,9 @@ function Navbar() {
       <div className="nav-container">
         <a href="/" className="nav-logo" onClick={() => setIsOpen(false)}>
           <span className="brand-name">
-            <span className="r-color">R</span>adhe
-            <span className="d-color">D</span>ispo
-            <span className="w-color">W</span>orld™
+            <span className="r-color primary-color">R</span>adhe
+            <span className="d-color secondary-color">D</span>ispo
+            <span className="w-color primary-color">W</span>orld™
           </span>
         </a>
         <div
@@ -71,19 +71,29 @@ function Navbar() {
           </button>
           <ul className="nav-links">
             <li>
-              <a href="/" onClick={() => setIsOpen(false)}>Home</a>
+              <a href="/" onClick={() => setIsOpen(false)}>
+                Home <span className="footer-icon">🏠</span>
+              </a>
             </li>
             <li>
-              <a href="/products" onClick={() => setIsOpen(false)}>Product</a>
+              <a href="/products" onClick={() => setIsOpen(false)}>
+                Product <span className="footer-icon">📦</span>
+              </a>
             </li>
             <li>
-              <a href="/about" onClick={() => setIsOpen(false)}>About Us</a>
+              <a href="/about" onClick={() => setIsOpen(false)}>
+                About Us <span className="footer-icon">ℹ️</span>
+              </a>
             </li>
             <li>
-              <a href="/contact" onClick={() => setIsOpen(false)}>Contact Us</a>
+              <a href="/contact" onClick={() => setIsOpen(false)}>
+                Contact Us <span className="footer-icon">📞</span>
+              </a>
             </li>
             <li>
-              <a href="/gallery" onClick={() => setIsOpen(false)}>Gallery</a>
+              <a href="/gallery" onClick={() => setIsOpen(false)}>
+                Gallery <span className="footer-icon">🖼️</span>
+              </a>
             </li>
           </ul>
           <ul className="mobile-icons">
@@ -94,7 +104,7 @@ function Navbar() {
               className="whatsapp-link"
               onClick={() => setIsOpen(false)}
             >
-              💬 WhatsApp
+              WhatsApp
             </a>
           </ul>
         </div>
@@ -104,3 +114,4 @@ function Navbar() {
 }
 
 export default Navbar;
+

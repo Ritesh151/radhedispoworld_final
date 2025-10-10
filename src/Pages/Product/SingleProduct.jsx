@@ -1,17 +1,19 @@
 // SingleProduct.jsx
 import React, { useState } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate, useLocation } from "react-router-dom";
 import "./SingleProduct.css";
 
 function SingleProduct({ products }) {
   const { id } = useParams();
   const navigate = useNavigate();
+  const location = useLocation();
   const [packets, setPackets] = useState(0);
   const [boxes, setBoxes] = useState(0);
   const [customAmount, setCustomAmount] = useState("");
   const [useCustomAmount, setUseCustomAmount] = useState(false);
 
-  const product = products.find((p) => p.id === Number(id));
+  const productFromState = location.state && location.state.product ? location.state.product : null;
+  const product = productFromState || (products ? products.find((p) => p.id === Number(id)) : undefined);
 
   if (!product) {
     return (
@@ -109,7 +111,14 @@ function SingleProduct({ products }) {
           <div className="quantity-selector">
             <label htmlFor="packets">Packets:</label>
             <div className="quantity-controls">
-              <button type="button" onClick={decrementPackets}>-</button>
+            <button type="button" className="increment-button" style={{
+                display: "inline-block",
+                padding: "6px 12px",
+                backgroundColor: "#2a9d8f",
+                color: "#fff",
+                borderRadius: "6px",
+              }}
+              onClick={decrementPackets}>-</button>
               <input
                 type="number"
                 id="packets"
@@ -117,7 +126,14 @@ function SingleProduct({ products }) {
                 value={packets}
                 onChange={handlePacketsChange}
               />
-              <button type="button" onClick={incrementPackets}>+</button>
+              <button type="button" className="increment-button" style={{
+                display: "inline-block",
+                padding: "6px 12px",
+                backgroundColor: "#2a9d8f",
+                color: "#fff",
+                borderRadius: "6px",
+              }}
+              onClick={incrementPackets}>+</button>
             </div>
           </div>
         )}
@@ -125,7 +141,14 @@ function SingleProduct({ products }) {
           <div className="quantity-selector">
             <label htmlFor="boxes">Boxes:</label>
             <div className="quantity-controls">
-              <button type="button" onClick={decrementBoxes}>-</button>
+              <button type="button" className="increment-button" style={{
+                display: "inline-block",
+                padding: "6px 12px",
+                backgroundColor: "#2a9d8f",
+                color: "#fff",
+                borderRadius: "6px",
+              }}
+              onClick={decrementBoxes}>-</button>
               <input
                 type="number"
                 id="boxes"
@@ -133,22 +156,30 @@ function SingleProduct({ products }) {
                 value={boxes}
                 onChange={handleBoxesChange}
               />
-              <button type="button" onClick={incrementBoxes}>+</button>
+                   <button type="button" className="increment-button" style={{
+                display: "inline-block",
+                padding: "6px 12px",
+                backgroundColor: "#2a9d8f",
+                color: "#fff",
+                borderRadius: "6px",
+              }}
+              onClick={incrementPackets}>+</button>
             </div>
           </div>
         )}
-        <div className="custom-amount-selector">
-          <label>
+        <div className="custom-amount-selector" style={{display: "flex", alignItems: "center", gap: "8px"}}>
+          <label style={{display: "flex", alignItems: "center"}}>
             <input
               type="checkbox"
               checked={useCustomAmount}
               onChange={() => setUseCustomAmount(!useCustomAmount)}
+              style={{marginRight: "8px"}}
             />
             Use custom amount per piece
           </label>
           {useCustomAmount && (
-            <div className="custom-amount-input">
-              <label htmlFor="customAmount">Amount per piece (₹):</label>
+            <div className="custom-amount-input" style={{display: "flex", flexDirection: "column", alignItems: "flex-start"}}>
+              <label htmlFor="customAmount" style={{marginBottom: "4px"}}>Amount per piece (₹):</label>
               <input
                 type="number"
                 id="customAmount"
@@ -157,10 +188,12 @@ function SingleProduct({ products }) {
                 value={customAmount}
                 onChange={(e) => setCustomAmount(e.target.value)}
                 placeholder="Enter amount"
+                style={{padding: "8px", borderRadius: "4px", border: "1px solid #ccc"}}
               />
             </div>
           )}
         </div>
+
       </div>
       <div className="total-price">
         <h3>Total Pieces: {getTotalPieces()}</h3>

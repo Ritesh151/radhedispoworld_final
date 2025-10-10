@@ -1,0 +1,38 @@
+.main-container {
+    padding: 2em;
+    background: #fbfbfe;
+    min-height: 100vh;
+  }
+  
+  h1 {
+    font-size: 2em;
+    font-weight: 600;
+    color: #2d3748;
+    margin-bottom: 0.5em;
+  }
+  
+  .glb-row {
+    display: flex;
+    gap: 2em;
+    overflow-x: auto;
+    justify-content: center;
+    margin: 2em 0;
+  }
+  
+  .glb-item {
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+    width: 280px;
+    height: 280px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    transition: box-shadow 0.2s;
+  }
+  
+  .glb-item:hover {
+    box-shadow: 0 12px 40px rgba(15, 37, 80, 0.15);
+  }
+  

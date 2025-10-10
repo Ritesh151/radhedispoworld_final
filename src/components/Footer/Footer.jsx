@@ -153,16 +153,16 @@ function Footer() {
             }}
           >
             <img
-              src={require("./Logo.png")}
+              src={require("./Logo.png")} 
               alt="Radhe Cups Logo"
               style={{
-                height: "108px",
-                width: "108px",
-                borderRadius: "42px",
+                height: "168px",
+                width: "168px",
+                borderRadius: "47px",
                 boxShadow: "0 2px 8px #2a9d8f33",
                 background: "#fff",
                 display: "block",
-                margin: "0 auto"
+                margin: "0 auto 1"
               }}
             />
           </div>
@@ -199,7 +199,7 @@ function Footer() {
           <h4>Connect With Us</h4>
           <ul className="social-links">
             <li>
-              <a href="mailto:info@radhedispoworld@gmail.com"><span className="footer-icon">✉️</span> Email</a>
+              <a href="mailto:radhedispoworld@gmail.com"><span className="footer-icon">✉️</span> Email</a>
             </li>
             <li>
               <a href="https://www.facebook.com/p/Radhe-Dispoworld-Ahmedabad-100086548599466/" target="_blank" rel="noopener noreferrer">
@@ -240,7 +240,19 @@ function Footer() {
         </div>
       </div>
       <div className="footer-bottom">
-        <p>© {new Date().getFullYear()} RadheDispoWorld | All Rights Reserved.</p>
+        <p>
+          © {new Date().getFullYear()} RadheDispoWorld | All Rights Reserved. <br />
+          <span role="img" aria-label="sparkles">✨</span> Made By{" "}
+          <a
+            href="https://riteshgajjar.pages.dev/"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ color: "#ffd700", textDecoration: "underline", fontWeight: 500 }}
+          >
+            Ritesh Gajjar
+          </a>{" "}
+          <span role="img" aria-label="rocket">🚀</span>
+        </p>
       </div>
     </footer>
   );
